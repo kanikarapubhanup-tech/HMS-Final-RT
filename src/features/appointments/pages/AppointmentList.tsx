@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Plus, Calendar, List, Droplet, Clock, User, MoreHorizontal, Pencil, Trash, Eye, MapPin } from "lucide-react";
-import { format } from "date-fns";
+import { format, addDays } from "date-fns";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
@@ -32,12 +32,12 @@ interface Appointment {
 }
 
 const initialAppointments: Appointment[] = [
-  { id: 1, patient: "Sarah Johnson", age: 34, bloodType: "A+", doctor: "Dr. Sarah Wilson", date: "2024-01-20", time: "09:00 AM", type: "General Checkup", status: "Confirmed", department: "General Medicine" },
-  { id: 2, patient: "Michael Brown", age: 52, bloodType: "O-", doctor: "Dr. John Smith", date: "2024-01-20", time: "10:00 AM", type: "Cardiology Consultation", status: "Confirmed", department: "Cardiology" },
-  { id: 3, patient: "Emily Davis", age: 8, bloodType: "B+", doctor: "Dr. Emily Chen", date: "2024-01-20", time: "11:00 AM", type: "Pediatric Checkup", status: "Pending", department: "Pediatrics" },
-  { id: 4, patient: "James Wilson", age: 45, bloodType: "AB+", doctor: "Dr. Mark Johnson", date: "2024-01-20", time: "02:00 PM", type: "Neurology Follow-up", status: "Confirmed", department: "Neurology" },
-  { id: 5, patient: "Lisa Anderson", age: 28, bloodType: "A-", doctor: "Dr. Sarah Wilson", date: "2024-01-21", time: "09:30 AM", type: "Lab Results", status: "Pending", department: "General Medicine" },
-  { id: 6, patient: "Robert Taylor", age: 61, bloodType: "O+", doctor: "Dr. John Smith", date: "2024-01-21", time: "11:00 AM", type: "Emergency", status: "Urgent", department: "Cardiology" },
+  { id: 1, patient: "Sarah Johnson", age: 34, bloodType: "A+", doctor: "Dr. Sarah Wilson", date: format(new Date(), "yyyy-MM-dd"), time: "09:00 AM", type: "General Checkup", status: "Confirmed", department: "General Medicine" },
+  { id: 2, patient: "Michael Brown", age: 52, bloodType: "O-", doctor: "Dr. John Smith", date: format(new Date(), "yyyy-MM-dd"), time: "10:00 AM", type: "Cardiology Consultation", status: "Confirmed", department: "Cardiology" },
+  { id: 3, patient: "Emily Davis", age: 8, bloodType: "B+", doctor: "Dr. Emily Chen", date: format(new Date(), "yyyy-MM-dd"), time: "11:00 AM", type: "Pediatric Checkup", status: "Pending", department: "Pediatrics" },
+  { id: 4, patient: "James Wilson", age: 45, bloodType: "AB+", doctor: "Dr. Mark Johnson", date: format(addDays(new Date(), 1), "yyyy-MM-dd"), time: "02:00 PM", type: "Neurology Follow-up", status: "Confirmed", department: "Neurology" },
+  { id: 5, patient: "Lisa Anderson", age: 28, bloodType: "A-", doctor: "Dr. Sarah Wilson", date: format(addDays(new Date(), 1), "yyyy-MM-dd"), time: "09:30 AM", type: "Lab Results", status: "Pending", department: "General Medicine" },
+  { id: 6, patient: "Robert Taylor", age: 61, bloodType: "O+", doctor: "Dr. John Smith", date: format(addDays(new Date(), 2), "yyyy-MM-dd"), time: "11:00 AM", type: "Emergency", status: "Urgent", department: "Cardiology" },
 ];
 
 const doctors = [
